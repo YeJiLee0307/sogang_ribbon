@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>서강리본 모바일 데모</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: #f2e9ee;
+      color: #2b1b22;
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font-family: inherit;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+    }
+
+    /* 모바일 앱 전체 프레임 */
+
+    .app {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: #fff8fb;
+      position: relative;
+      padding-bottom: 92px;
+      box-shadow: 0 0 40px rgba(43, 27, 34, 0.12);
+    }
+
+    /* 상단 앱 헤더 */
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: 64px;
+      padding: 0 20px;
+      background: rgba(255, 248, 251, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid #f3d5df;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 20px;
+      font-weight: 900;
+      color: #d6336c;
+    }
+
+    .login-chip {
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: #2b1b22;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* 공통 섹션 */
+
+    .screen {
+      padding: 24px 18px 32px;
+    }
+
+    .section-title {
+      margin-bottom: 16px;
+    }
+
+    .section-title p {
+      color: #d6336c;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 1.6px;
+      margin-bottom: 4px;
+    }
+
+    .section-title h2 {
+      font-size: 24px;
+      letter-spacing: -0.8px;
+    }
+
+    .sub-text {
+      color: #7a5965;
+      font-size: 14px;
+    }
+
+    .primary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: #d6336c;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .secondary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #d6336c;
+      border: 1px solid #f0b6c9;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 24px;
+      box-shadow: 0 12px 28px rgba(80, 37, 54, 0.08);
+    }
+
+    /* 홈 */
+
+    .hero {
+      padding-top: 28px;
+    }
+
+    .hero-label {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #ffe3ec;
+      color: #d6336c;
+      font-size: 12px;
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: 34px;
+      line-height: 1.14;
+      letter-spacing: -1.6px;
+      margin-bottom: 14px;
+    }
+
+    .hero-desc {
+      font-size: 15px;
+      color: #6f4c59;
+      margin-bottom: 20px;
+    }
+
+    .hero-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .today-card {
+      padding: 22px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, #ffd6e5, #fff);
+      box-shadow: 0 18px 40px rgba(214, 51, 108, 0.16);
+    }
+
+    .today-card span {
+      display: inline-block;
+      color: #d6336c;
+      font-size: 13px;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .today-card h3 {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .today-card p {
+      color: #765260;
+      font-size: 14px;
+    }
+
+    .quick-menu {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .quick-item {
+      padding: 14px 8px;
+      text-align: center;
+      border-radius: 20px;
+      background: #ffffff;
+      box-shadow: 0 8px 20px rgba(80, 37, 54, 0.06);
+      font-size: 13px;
+      font-weight: 800;
+      color: #5c3b47;
+    }
+
+    .quick-item .icon {
+      display: block;
+      font-size: 21px;
+      margin-bottom: 4px;
+    }
+
+    /* 지도 */
+
+    .search-bar {
+      width: 100%;
+      height: 46px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid #f0b6c9;
+      background: #ffffff;
+      margin-bottom: 14px;
+      font-size: 14px;
+    }
+
+    .map-box {
+      height: 300px;
+      border-radius: 28px;
+      border: 2px dashed #d6336c;
+      background:
+        linear-gradient(rgba(255,255,255,0.45), rgba(255,255,255,0.45)),
+        repeating-linear-gradient(
+          45deg,
+          #f1e2e8,
+          #f1e2e8 12px,
+          #f8edf2 12px,
+          #f8edf2 24px
+        );
+      color: #8a5165;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .map-box h3 {
+      font-size: 21px;
+      color: #7a4256;
+      margin-bottom: 4px;
+    }
+
+    .map-box p {
+      font-size: 13px;
+    }
+
+    .fake-marker {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border-radius: 50% 50% 50% 0;
+      background: #d6336c;
+      transform: rotate(-45deg);
+      box-shadow: 0 8px 18px rgba(214, 51, 108, 0.25);
+    }
+
+    .fake-marker::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: white;
+      top: 9px;
+      left: 9px;
+    }
+
+    .marker-1 {
+      top: 24%;
+      left: 26%;
+    }
+
+    .marker-2 {
+      top: 50%;
+      left: 58%;
+    }
+
+    .marker-3 {
+      top: 68%;
+      left: 38%;
+    }
+
+    .filter-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .filter-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-chip {
+      flex: 0 0 auto;
+      padding: 9px 13px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid #f0b6c9;
+      color: #d6336c;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .restaurant-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .restaurant-card {
+      padding: 16px;
+      border-radius: 22px;
+      background: #ffffff;
+      box-shadow: 0 10px 24px rgba(80, 37, 54, 0.07);
+
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .thumb {
+      width: 74px;
+      height: 74px;
+      flex: 0 0 auto;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #ffd6e5, #fff1f6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #d6336c;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .restaurant-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .restaurant-info h3 {
+      font-size: 17px;
+      margin: 5px 0 2px;
+    }
+
+    .restaurant-info p {
+      font-size: 13px;
+      color: #7a5965;
+    }
+
+    .restaurant-info a {
+      display: inline-block;
+      margin-top: 6px;
+      color: #d6336c;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .pink {
+      background: #ffe3ec;
+      color: #d6336c;
+    }
+
+    .red {
+      background: #ffe2e2;
+      color: #d9480f;
+    }
+
+    .cardinal {
+      background: #f8d7da;
+      color: #9b1c31;
+    }
+
+    /* 상세 */
+
+    .detail-image {
+      height: 230px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, #ffd6e5, #fff1f6);
+      color: #d6336c;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .detail-main {
+      padding: 18px;
+    }
+
+    .detail-main h2 {
+      font-size: 27px;
+      margin: 8px 0;
+    }
+
+    .detail-main p {
+      color: #6f4c59;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .detail-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .bookmark-btn {
+      min-height: 46px;
+      border-radius: 999px;
+      background: #fff1f6;
+      color: #d6336c;
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .keyword-box {
+      padding: 18px;
+      border-radius: 22px;
+      background: #fff8fb;
+    }
+
+    .keyword-box h3 {
+      font-size: 18px;
+      margin-bottom: 14px;
+    }
+
+    .keyword {
+      margin-bottom: 12px;
+    }
+
+    .keyword span {
+      display: block;
+      font-size: 13px;
+      color: #5c3b47;
+      margin-bottom: 6px;
+    }
+
+    .bar {
+      height: 10px;
+      background: #f3d5df;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: #d6336c;
+      border-radius: 999px;
+    }
+
+    .width-80 {
+      width: 80%;
+    }
+
+    .width-65 {
+      width: 65%;
+    }
+
+    .width-45 {
+      width: 45%;
+    }
+
+    /* 리뷰 */
+
+    .review-area {
+      margin-top: 16px;
+    }
+
+    .review-guide {
+      padding: 14px;
+      border-radius: 18px;
+      background: #fff1f6;
+      color: #7a4256;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .review-form {
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .review-form textarea {
+      width: 100%;
+      min-height: 110px;
+      padding: 14px;
+      border-radius: 18px;
+      border: 1px solid #f0b6c9;
+      resize: vertical;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .keyword-select {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .keyword-select button {
+      padding: 8px 11px;
+      border-radius: 999px;
+      background: #fff8fb;
+      color: #d6336c;
+      border: 1px solid #f0b6c9;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .review-card {
+      padding: 16px;
+      border-radius: 20px;
+      background: #ffffff;
+      box-shadow: 0 8px 22px rgba(80, 37, 54, 0.06);
+      margin-bottom: 10px;
+    }
+
+    .review-card strong {
+      color: #d6336c;
+      font-size: 14px;
+    }
+
+    .review-card p {
+      margin: 8px 0;
+      font-size: 14px;
+      color: #4b313b;
+    }
+
+    .review-card span {
+      font-size: 12px;
+      color: #8a5165;
+    }
+
+    /* 가챠 */
+
+    .gacha-card {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .gacha-card p {
+      font-size: 14px;
+      color: #6f4c59;
+      margin-bottom: 16px;
+    }
+
+    .gacha-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .gacha-buttons button {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: #fff1f6;
+      color: #d6336c;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .gacha-result {
+      padding: 20px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #ffd6e5, #fff8fb);
+    }
+
+    .gacha-result h3 {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    /* 커뮤니티 */
+
+    .community-tools {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .community-tools select,
+    .community-tools input {
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid #f0b6c9;
+      background: #ffffff;
+    }
+
+    .post-card {
+      padding: 16px;
+      border-radius: 20px;
+      background: #ffffff;
+      box-shadow: 0 8px 22px rgba(80, 37, 54, 0.06);
+      margin-bottom: 10px;
+    }
+
+    .post-tag {
+      color: #d6336c;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .post-card h3 {
+      font-size: 17px;
+      margin: 6px 0;
+    }
+
+    .post-card p {
+      font-size: 13px;
+      color: #6f4c59;
+      margin-bottom: 8px;
+    }
+
+    .post-meta {
+      font-size: 12px;
+      color: #8a5165;
+    }
+
+    /* 마이페이지 */
+
+    .profile-card {
+      padding: 20px;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .profile-image {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffd6e5, #fff1f6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+    }
+
+    .profile-card h3 {
+      font-size: 19px;
+    }
+
+    .profile-card p {
+      color: #7a5965;
+      font-size: 13px;
+    }
+
+    .mypage-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .mypage-item {
+      padding: 16px;
+      border-radius: 20px;
+      background: #ffffff;
+      box-shadow: 0 8px 22px rgba(80, 37, 54, 0.06);
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mypage-item h3 {
+      font-size: 16px;
+    }
+
+    .mypage-item p {
+      color: #7a5965;
+      font-size: 13px;
+    }
+
+    .arrow {
+      color: #d6336c;
+      font-weight: 900;
+    }
+
+    /* 어워드 */
+
+    .award-card {
+      padding: 18px;
+      border-radius: 22px;
+      background: #ffffff;
+      box-shadow: 0 8px 22px rgba(80, 37, 54, 0.06);
+      margin-bottom: 10px;
+    }
+
+    .award-card h3 {
+      color: #d6336c;
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .award-card p {
+      color: #6f4c59;
+      font-size: 13px;
+    }
+
+    /* 하단 탭바 */
+
+    .bottom-tab {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      height: 76px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid #f3d5df;
+      z-index: 30;
+
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    .tab-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: #8a5165;
+      font-weight: 800;
+      gap: 3px;
+    }
+
+    .tab-item span {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .tab-item.active {
+      color: #d6336c;
+    }
+
+    /* 데스크탑에서 보기 좋게? 변경 */
+
+    @media (min-width: 760px) {
+      body {
+        padding: 28px 0;
+      }
+
+      .app {
+        border-radius: 36px;
+        overflow: hidden;
+        min-height: calc(100vh - 56px);
+      }
+
+      .app-header {
+        border-radius: 36px 36px 0 0;
+      }
+
+      .bottom-tab {
+        bottom: 28px;
+        border-radius: 0 0 36px 36px;
+        overflow: hidden;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="app">
+
+    <!-- 상단 헤더 -->
+    <header class="app-header">
+      <a href="#home" class="logo">
+        <span>🎀</span>
+        <span>서강리본</span>
+      </a>
+
+      <button class="login-chip">로그인</button>
+    </header>
+
+    <!-- 홈 -->
+    <section id="home" class="screen hero">
+      <span class="hero-label">SOGANG RIBBON</span>
+
+      <h1>
+        서강인의<br />
+        맛집 기억을<br />
+        리본처럼 묶다
+      </h1>
+
+      <p class="hero-desc">
+        서강대 주변 맛집을 지도에서 찾고, 리뷰와 키워드로 기록하는
+        모바일 퍼스트 맛집 아카이브입니다.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#map" class="primary-btn">지도 보기</a>
+        <a href="#gacha" class="secondary-btn">오늘 뭐 먹지?</a>
+      </div>
+
+      <div class="today-card">
+        <span>오늘의 추천</span>
+        <h3>밥약하기 좋은 곳</h3>
+        <p>분위기 좋아요 · 가성비 좋아요 · 친절해요</p>
+      </div>
+
+      <div class="quick-menu">
+        <a href="#map" class="quick-item">
+          <span class="icon">🗺️</span>
+          지도
+        </a>
+
+        <a href="#gacha" class="quick-item">
+          <span class="icon">🎲</span>
+          가챠
+        </a>
+
+        <a href="#community" class="quick-item">
+          <span class="icon">💬</span>
+          커뮤니티
+        </a>
+
+        <a href="#mypage" class="quick-item">
+          <span class="icon">👤</span>
+          MY
+        </a>
+      </div>
+    </section>
+
+    <!-- 지도 -->
+    <section id="map" class="screen">
+      <div class="section-title">
+        <p>MAP</p>
+        <h2>지도에서 식당 찾기</h2>
+      </div>
+
+      <input class="search-bar" type="text" placeholder="식당명, 메뉴, 키워드 검색" />
+
+      <div class="map-box">
+        <div class="fake-marker marker-1"></div>
+        <div class="fake-marker marker-2"></div>
+        <div class="fake-marker marker-3"></div>
+
+        <div>
+          <h3>카카오맵 API 영역</h3>
+          <p>추후 개발팀에서 지도 연결</p>
+        </div>
+      </div>
+
+      <div class="filter-scroll">
+        <button class="filter-chip">거리순</button>
+        <button class="filter-chip">리본별</button>
+        <button class="filter-chip">가나다순</button>
+        <button class="filter-chip">밥약하기 좋아요</button>
+        <button class="filter-chip">혼밥 가능</button>
+      </div>
+
+      <div class="restaurant-list">
+        <article class="restaurant-card">
+          <div class="thumb">IMG</div>
+          <div class="restaurant-info">
+            <span class="tag pink">핑크리본</span>
+            <h3>스틸애즈에버</h3>
+            <p>숲길 코앞에서 즐기는 특별한 커피와 디저트</p>
+            <a href="#detail">자세히 보기</a>
+          </div>
+        </article>
+
+        <article class="restaurant-card">
+          <div class="thumb">IMG</div>
+          <div class="restaurant-info">
+            <span class="tag red">딥레드리본</span>
+            <h3>엄마손 칼국수</h3>
+            <p>한 그릇 칼국수에서 느껴지는 한국인의 정</p>
+            <a href="#detail">자세히 보기</a>
+          </div>
+        </article>
+
+        <article class="restaurant-card">
+          <div class="thumb">IMG</div>
+          <div class="restaurant-info">
+            <span class="tag cardinal">카디널리본</span>
+            <h3>청석골 감자탕</h3>
+            <p>해장을 책임지는 개골목 터줏대감</p>
+            <a href="#detail">자세히 보기</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 식당 상세 -->
+    <section id="detail" class="screen">
+      <div class="section-title">
+        <p>RESTAURANT</p>
+        <h2>식당 상세</h2>
+      </div>
+
+      <div class="detail-image">
+        음식 이미지 영역
+      </div>
+
+      <div class="detail-main card">
+        <span class="tag pink">핑크리본</span>
+
+        <h2>스틸애즈에버</h2>
+
+        <p>
+          완연한 봄 날씨를 즐기기 좋은 요즘 경의선숲길을 바라보며 즐기는 달콤한 디저트는 
+          소소하지만 확실한 행복이 될 것이다.
+        </p>
+
+        <div class="detail-actions">
+          <button class="bookmark-btn">♡ 북마크</button>
+          <a href="#review-write" class="primary-btn">리뷰 쓰기</a>
+        </div>
+
+        <div class="keyword-box">
+          <h3>키워드 리뷰 지수</h3>
+
+          <div class="keyword">
+            <span>밥약하기 좋아요</span>
+            <div class="bar">
+              <div class="bar-fill width-80"></div>
+            </div>
+          </div>
+
+          <div class="keyword">
+            <span>분위기 좋아요</span>
+            <div class="bar">
+              <div class="bar-fill width-65"></div>
+            </div>
+          </div>
+
+          <div class="keyword">
+            <span>가성비 좋아요</span>
+            <div class="bar">
+              <div class="bar-fill width-45"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-area">
+        <div class="section-title" style="margin-top: 22px; margin-bottom: 12px;">
+          <p>REVIEW</p>
+          <h2>리뷰</h2>
+        </div>
+
+        <article class="review-card">
+          <strong>핑크리본 탐험가</strong>
+          <p>분위기가 좋아서 밥약 장소로 딱 좋아요. 소개팅 데려가도 안 망할 확률 높음.</p>
+          <span>#밥약하기좋아요 #분위기좋아요</span>
+        </article>
+
+        <article class="review-card">
+          <strong>리본 입문자</strong>
+          <p>가격대도 괜찮고 음식도 무난해서 재방문 의사 있음!</p>
+          <span>#가성비좋아요 #맛이있어요</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- 리뷰 작성 -->
+    <section id="review-write" class="screen">
+      <div class="section-title">
+        <p>WRITE</p>
+        <h2>리뷰 작성</h2>
+      </div>
+
+      <div class="review-guide">
+        서강리본은 서로의 맛집 경험을 나누는 공간입니다.
+        비방, 욕설, 허위 사실은 제한될 수 있습니다.
+      </div>
+
+      <div class="review-form card">
+        <textarea placeholder="리뷰를 작성해주세요."></textarea>
+
+        <div class="keyword-select">
+          <button>밥약하기 좋아요</button>
+          <button>맛이 있어요</button>
+          <button>가성비 좋아요</button>
+          <button>분위기 좋아요</button>
+          <button>친절해요</button>
+          <button>혼자 먹기 좋아요</button>
+          <button>모임장소로 좋아요</button>
+          <button>데이트하기 좋아요</button>
+        </div>
+
+        <button class="primary-btn" style="width: 100%;">리뷰 등록</button>
+      </div>
+    </section>
+
+    <!-- 오늘 뭐 먹지 -->
+    <section id="gacha" class="screen">
+      <div class="section-title">
+        <p>GATCHA</p>
+        <h2>오늘 뭐 먹지?</h2>
+      </div>
+
+      <div class="gacha-card card">
+        <p>카테고리를 고르면 랜덤으로 메뉴를 추천해요.</p>
+
+        <div class="gacha-buttons">
+          <button>전체</button>
+          <button>한식</button>
+          <button>양식</button>
+          <button>일식</button>
+          <button>아시안</button>
+          <button>카페</button>
+        </div>
+
+        <div class="gacha-result">
+          <h3>오늘은 파스타 어떠세요?</h3>
+          <p>분위기도 챙기고 싶고, 밥약도 망치고 싶지 않은 날에 추천.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 커뮤니티 -->
+    <section id="community" class="screen">
+      <div class="section-title">
+        <p>COMMUNITY</p>
+        <h2>서강리본 커뮤니티</h2>
+      </div>
+
+      <div class="community-tools">
+        <select>
+          <option>말머리 선택</option>
+          <option>맛집 추천</option>
+          <option>같이 먹어요</option>
+          <option>혼밥 후기</option>
+          <option>질문</option>
+        </select>
+
+        <input type="text" placeholder="게시글 검색" />
+
+        <button class="primary-btn">글쓰기</button>
+      </div>
+
+      <article class="post-card">
+        <span class="post-tag">맛집 추천</span>
+        <h3>오늘 정문 쪽 새로 생긴 카페 가본 사람?</h3>
+        <p>사진 보니까 분위기는 좋아보이는데 가격이 어떤지 궁금함...</p>
+        <div class="post-meta">♡ 12 · 댓글 5</div>
+      </article>
+
+      <article class="post-card">
+        <span class="post-tag">같이 먹어요</span>
+        <h3>오늘 저녁 혼밥 탈출할 사람 구함</h3>
+        <p>메뉴는 파스타 아니면 쌀국수 생각 중입니다.</p>
+        <div class="post-meta">♡ 8 · 댓글 3</div>
+      </article>
+    </section>
+
+    <!-- 어워드 -->
+    <section id="award" class="screen">
+      <div class="section-title">
+        <p>AWARD</p>
+        <h2>역대 어워드</h2>
+      </div>
+
+      <article class="award-card">
+        <h3>2025 서강리본 어워드</h3>
+        <p>올해의 밥약 맛집 · 올해의 혼밥 맛집 · 올해의 분위기 맛집</p>
+      </article>
+
+      <article class="award-card">
+        <h3>2026 서강리본 어워드</h3>
+        <p>추후 업데이트 예정</p>
+      </article>
+    </section>
+
+    <!-- 마이페이지 -->
+    <section id="mypage" class="screen">
+      <div class="section-title">
+        <p>MY PAGE</p>
+        <h2>마이페이지</h2>
+      </div>
+
+      <div class="profile-card card">
+        <div class="profile-image">🎀</div>
+
+        <div>
+          <h3>줄없는얼룩말</h3>
+          <p>현재 등급: 핑크리본 탐험가</p>
+        </div>
+      </div>
+
+      <div class="mypage-list">
+        <article class="mypage-item">
+          <div>
+            <h3>내가 쓴 리뷰</h3>
+            <p>작성한 리뷰 모아보기</p>
+          </div>
+          <span class="arrow">›</span>
+        </article>
+
+        <article class="mypage-item">
+          <div>
+            <h3>내 피드</h3>
+            <p>나의 활동 내역</p>
+          </div>
+          <span class="arrow">›</span>
+        </article>
+
+        <article class="mypage-item">
+          <div>
+            <h3>북마크</h3>
+            <p>가보고 싶은 곳 저장</p>
+          </div>
+          <span class="arrow">›</span>
+        </article>
+
+        <article class="mypage-item">
+          <div>
+            <h3>내 엠블럼</h3>
+            <p>리뷰 수에 따른 리본 등급</p>
+          </div>
+          <span class="arrow">›</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- 하단 탭바 -->
+    <nav class="bottom-tab">
+      <a href="#home" class="tab-item active">
+        <span>🏠</span>
+        홈
+      </a>
+
+      <a href="#map" class="tab-item">
+        <span>🗺️</span>
+        지도
+      </a>
+
+      <a href="#gacha" class="tab-item">
+        <span>🎲</span>
+        가챠
+      </a>
+
+      <a href="#community" class="tab-item">
+        <span>💬</span>
+        커뮤니티
+      </a>
+
+      <a href="#mypage" class="tab-item">
+        <span>👤</span>
+        MY
+      </a>
+    </nav>
+
+  </main>
+</body>
+</html>
